@@ -4,267 +4,122 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bosco Restaurante | Gestão de Mesas</title>
-
+    <title>Bosco Restaurante | Controle de Valet</title>
     <link rel="stylesheet" href="style.css">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
-
 <body>
-    <div class="app-container">
 
-        <header class="topbar">
-            <div class="brand">
-                <div class="brand-icon">B.</div>
+<div class="valet-app">
+    <header class="valet-header">
+        <div>
+            <span class="valet-brand">BOSCO RESTAURANTE</span>
+            <h1>Controle de Valet</h1>
+            <p>Gerenciamento de entrada e saída de veículos</p>
+        </div>
+        <div class="valet-clock" id="currentDate"></div>
+    </header>
+
+    <main class="valet-container">
+
+        <section class="valet-stats">
+            <article class="valet-stat">
+                <span>Veículos estacionados</span>
+                <strong id="parkedCount">0</strong>
+            </article>
+            <article class="valet-stat">
+                <span>Veículos recebidos hoje</span>
+                <strong id="todayCount">0</strong>
+            </article>
+            <article class="valet-stat">
+                <span>Veículos entregues hoje</span>
+                <strong id="exitedCount">0</strong>
+            </article>
+        </section>
+
+        <section class="valet-panel">
+            <div class="valet-section-title">
                 <div>
-                    <h1>Bosco <span>Restaurante</span></h1>
-                    <p>GESTÃO DE SALÃO</p>
+                    <span class="valet-eyebrow">NOVO REGISTRO</span>
+                    <h2>Entrada de veículo</h2>
                 </div>
             </div>
-            
-<nav class="nav-principal" aria-label="Módulos do sistema">
-             <a href="index.html" class="nav-link active">Mesas</a>
-             <a href="pedidos.html" class="nav-link">Pedidos</a>
-         </nav>
-            
-            <div class="header-actions">
-                <span class="date-display" id="currentDate"></span>
-                <button class="contrast-toggle" id="highContrastToggle" type="button" aria-pressed="false">Alto contraste</button>
-                <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
-                    <span id="themeIcon">☾</span>
+
+            <form id="valetForm">
+                <div class="valet-form-grid">
+                    <label>
+                        Placa do veículo *
+                        <input type="text" id="plate" placeholder="ABC-1234"
+                               maxlength="8" required>
+                    </label>
+
+                    <label>
+                        Modelo *
+                        <input type="text" id="model" placeholder="Ex.: Honda Civic" required>
+                    </label>
+
+                    <label>
+                        Cor *
+                        <input type="text" id="color" placeholder="Ex.: Preto" required>
+                    </label>
+
+                    <label>
+                        Atendente responsável *
+                        <input type="text" id="attendant" placeholder="Nome do atendente" required>
+                    </label>
+
+                    <label class="valet-full">
+                        Observações e avarias
+                        <textarea id="observations" rows="3"
+                                  placeholder="Descreva riscos, amassados ou outras observações..."></textarea>
+                    </label>
+
+                    <label class="valet-full">
+                        Fotos do veículo
+                        <input type="file" id="photos" accept="image/*" multiple>
+                        <small>Você pode selecionar até 2 fotos. Elas serão armazenadas no registro.</small>
+                    </label>
+                </div>
+
+                <div id="photoPreview" class="valet-photo-preview"></div>
+
+                <button type="submit" class="valet-button">
+                    Registrar entrada
                 </button>
-            </div>
-        </header>
-
-        <main>
-            <section class="welcome-section">
-                <div>
-                    <span class="eyebrow">PAINEL DE CONTROLE</span>
-                    <h2>Gestão de <em>mesas</em></h2>
-                    <p>Organize o salão e gerencie suas reservas em um só lugar.</p>
-                </div>
-
-                <button class="primary-button" id="openReservation">
-                    <span>＋</span> Nova reserva
-                </button>
-            </section>
-
-            <section class="summary-grid">
-                <article class="summary-card">
-                    <div class="summary-icon free-icon">✓</div>
-                    <div>
-                        <p>Mesas livres</p>
-                        <strong id="freeCount">0</strong>
-                    </div>
-                </article>
-
-                <article class="summary-card">
-                    <div class="summary-icon occupied-icon">●</div>
-                    <div>
-                        <p>Mesas ocupadas</p>
-                        <strong id="occupiedCount">0</strong>
-                    </div>
-                </article>
-
-                <article class="summary-card">
-                    <div class="summary-icon reserved-icon">◷</div>
-                    <div>
-                        <p>Mesas reservadas</p>
-                        <strong id="reservedCount">0</strong>
-                    </div>
-                </article>
-
-                <article class="summary-card">
-                    <div class="summary-icon total-icon">▦</div>
-                    <div>
-                        <p>Total de mesas</p>
-                        <strong id="totalCount">12</strong>
-                    </div>
-                </article>
-            </section>
-
-            <section class="content-grid">
-
-                <div class="map-panel">
-                    <div class="panel-heading">
-                        <div>
-                            <span class="eyebrow">ORGANIZAÇÃO DO SALÃO</span>
-                            <h3>Mapa de mesas</h3>
-                        </div>
-                        <span class="live-indicator">● Ao vivo</span>
-                    </div>
-
-                    <div class="legend">
-                        <span><i class="dot free-dot"></i> Livre</span>
-                        <span><i class="dot occupied-dot"></i> Ocupada</span>
-                        <span><i class="dot reserved-dot"></i> Reservada</span>
-                        <span><i class="access-mark" aria-hidden="true">♿</i> Acessível</span>
-                    </div>
-
-                    <div class="salon-label">
-                        <span>ÁREA PRINCIPAL</span>
-                        <span>12 MESAS</span>
-                    </div>
-
-                    <div class="tables-grid" id="tablesGrid"></div>
-
-                    <p class="map-hint">
-                        Clique em uma mesa para visualizar e alterar suas informações.
-                    </p>
-                </div>
-
-                <aside class="reservations-panel">
-                    <div class="panel-heading">
-                        <div>
-                            <span class="eyebrow">PROGRAMAÇÃO</span>
-                            <h3>Reservas do dia</h3>
-                        </div>
-                        <span class="reservation-number" id="reservationCount">0</span>
-                    </div>
-
-                    <div class="reservations-list" id="reservationsList">
-                        <div class="empty-state">
-                            <span>♧</span>
-                            <p>Nenhuma reserva cadastrada.</p>
-                        </div>
-                    </div>
-
-                    <button class="secondary-button" id="openReservationBottom">
-                        + Adicionar reserva
-                    </button>
-                </aside>
-
-            </section>
-        </main>
-
-        <footer>
-            <span>BOSCO RESTAURANTE</span>
-            <span>Gestão de salão • Sistema demonstrativo</span>
-        </footer>
-    </div>
-
-    <!-- MODAL DE RESERVA -->
-
-    <div class="modal-overlay" id="reservationModal">
-        <div class="modal">
-            <div class="modal-header">
-                <div>
-                    <span class="eyebrow">NOVA RESERVA</span>
-                    <h3>Registrar reserva</h3>
-                </div>
-                <button class="close-modal" data-close="reservationModal">×</button>
-            </div>
-
-            <form id="reservationForm">
-                <label for="customerName">Nome do cliente</label>
-                <input type="text" id="customerName" placeholder="Digite o nome completo" required>
-
-                <div class="form-row">
-                    <div>
-                        <label for="reservationDate">Data</label>
-                        <input type="date" id="reservationDate" required>
-                    </div>
-
-                    <div>
-                        <label for="reservationTime">Horário</label>
-                        <input type="time" id="reservationTime" required>
-                    </div>
-                </div>
-
-                <div class="form-row">
-                    <div>
-                        <label for="peopleCount">Quantidade de pessoas</label>
-                        <input type="number" id="peopleCount" min="1" max="12" value="2" required>
-                    </div>
-
-                    <div>
-                        <label for="reservationTable">Mesa</label>
-                        <select id="reservationTable" required>
-                            <option value="">Selecione uma mesa</option>
-                        </select>
-                    </div>
-                </div>
-
-                <fieldset class="accessibility-fieldset">
-                    <legend>Necessidades de acessibilidade <span class="optional">(opcional)</span></legend>
-                    <p class="field-hint">Marque apenas o que for necessário. O sistema sugere somente mesas adequadas.</p>
-
-                    <div class="needs-grid">
-                        <label class="check-option">
-                            <input type="checkbox" name="accessNeeds" value="wheelchair">
-                            Cadeirante
-                        </label>
-                        <label class="check-option">
-                            <input type="checkbox" name="accessNeeds" value="reduced_mobility">
-                            Mobilidade reduzida
-                        </label>
-                        <label class="check-option">
-                            <input type="checkbox" name="accessNeeds" value="guide_dog">
-                            Cão-guia
-                        </label>
-                        <label class="check-option">
-                            <input type="checkbox" name="accessNeeds" value="visual">
-                            Deficiência visual
-                        </label>
-                        <label class="check-option">
-                            <input type="checkbox" name="accessNeeds" value="hearing">
-                            Deficiência auditiva
-                        </label>
-                    </div>
-                </fieldset>
-
-                <div class="suggestion-box" id="tableSuggestions" aria-live="polite" hidden></div>
-
-                <label for="reservationNotes">Observações</label>
-                <textarea id="reservationNotes" placeholder="Alguma informação adicional?"></textarea>
-
-                <div class="modal-actions">
-                    <button type="button" class="cancel-button" data-close="reservationModal">Cancelar</button>
-                    <button type="submit" class="primary-button">Salvar reserva</button>
-                </div>
             </form>
-        </div>
-    </div>
+        </section>
 
-    <!-- MODAL DE DETALHES DA MESA -->
-
-    <div class="modal-overlay" id="tableModal">
-        <div class="modal">
-            <div class="modal-header">
+        <section class="valet-panel">
+            <div class="valet-section-title valet-list-heading">
                 <div>
-                    <span class="eyebrow">GERENCIAMENTO</span>
-                    <h3 id="tableModalTitle">Mesa</h3>
+                    <span class="valet-eyebrow">ACOMPANHAMENTO</span>
+                    <h2>Veículos estacionados</h2>
                 </div>
-                <button class="close-modal" data-close="tableModal">×</button>
+
+                <input type="search" id="searchPlate"
+                       placeholder="Buscar pela placa...">
             </div>
 
-            <div class="table-details">
-                <p>Status atual</p>
-                <span id="currentTableStatus" class="status-badge"></span>
+            <div id="parkedVehicles" class="valet-vehicle-list"></div>
+        </section>
+
+        <section class="valet-panel">
+            <div class="valet-section-title">
+                <div>
+                    <span class="valet-eyebrow">REGISTROS ANTERIORES</span>
+                    <h2>Histórico de atendimentos</h2>
+                </div>
             </div>
 
-            <label for="tableStatus">Alterar status</label>
-            <select id="tableStatus">
-                <option value="free">Livre</option>
-                <option value="occupied">Ocupada</option>
-                <option value="reserved">Reservada</option>
-            </select>
+            <div id="vehicleHistory" class="valet-vehicle-list"></div>
+        </section>
 
-            <div id="tableReservationInfo" class="table-reservation-info"></div>
+    </main>
 
-            <div class="modal-actions">
-                <button class="cancel-button" data-close="tableModal">Fechar</button>
-                <button class="primary-button" id="saveTableStatus">Salvar alterações</button>
-            </div>
-        </div>
-    </div>
+    <footer class="valet-footer">
+        Bosco Restaurante · Sistema de Controle de Valet
+    </footer>
+</div>
 
-    <div class="toast" id="toast"></div>
-
-    <script src="script.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
